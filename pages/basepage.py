@@ -1,0 +1,30 @@
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+class BasePage:
+    """Базовый класс для всех Page Objects."""
+    def __init__(self, driver, base_url):
+        self.driver = driver
+        self.base_url = base_url        
+
+    def find_element(self, locator, timeout=10):
+        """Ожидает и находит элемент на странице."""
+        return WebDriverWait(self.driver, timeout).until(
+            EC.presence_of_element_located(locator)
+        )
+    def go_to_page(self):
+        """Переходит на страницу."""
+        return self.driver.get(self.base_url)
+    
+    def click_element(self, locator):
+        """Ожидает, пока элемент станет кликабельным, и кликает по нему."""
+        element = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable(locator)
+        )
+        element.click()
+    
+    def fill_input(self, locator, text):
+        """Заполняет текстовое поле."""
+        element = self.find_element(locator)
+        element.clear()
+        element.send_keys(text)
