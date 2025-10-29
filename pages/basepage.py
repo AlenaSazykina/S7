@@ -16,11 +16,16 @@ class BasePage:
         """Переходит на страницу."""
         return self.driver.get(self.base_url)
     
-    def click_element(self, locator):
+    def wait_click_element(self, locator):
         """Ожидает, пока элемент станет кликабельным, и кликает по нему."""
         element = WebDriverWait(self.driver, 10).until(
             EC.element_to_be_clickable(locator)
         )
+        element.click()
+    
+    def click_element(self, locator):
+        """Кликает по элементу"""
+        element = self.find_element(locator)
         element.click()
     
     def fill_input(self, locator, text):
@@ -28,3 +33,13 @@ class BasePage:
         element = self.find_element(locator)
         element.clear()
         element.send_keys(text)
+    
+    def clear_input(self, locator):
+        """Очищает текстовое поле"""
+        element = self.find_element(locator)
+        element.clear()
+    
+    def get_title_text(self, locator):
+        """Получает текст заголовка страницы."""
+        return self.find_element(locator).text
+
