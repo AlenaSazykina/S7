@@ -1,9 +1,9 @@
 """
 1/ открытие главной страницы S7, 
-3/ ввод пунктов отправления (Москва) и назначения (Сочи), 
-4/ выбор даты, 
-5/ нажатие кнопки "Найти" 
-6/ проверку URL страницы результатов.
+2/ ввод пунктов отправления (Москва) и назначения (Сочи), 
+3/ выбор даты, 
+4/ нажатие кнопки "Найти" 
+5/ проверку URL страницы результатов.
 """
 from pages.basepage import BasePage
 from pages.mainpage import MainPage
@@ -31,7 +31,15 @@ class TestSearch:
         #BP.find_element(MainPage.RETURNTICKETISNOTREQUIRED).click()
         BP.click_element(MainPage.SEARCH)
         time.sleep(40)
-    
+    """
+    Пример теста из альтернативного сценария
+    1. открытие главной страницы S7, 
+    2. ввод пунктов отправления (Москва) и назначения (Сочи), 
+    3. нажатие кнопки "Найти" 
+    4. проверить наличие алерта
+    5. проверить текста алерта 
+    """
+
     @pytest.mark.webtest #COMPLETED
     def test_search_alert(self, driverChrome):
         BP = BasePage(driverChrome,"https://www.s7.ru/ru/")
