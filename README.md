@@ -3,5 +3,5 @@
 3. source .venv/bin/activate
 4. pip install -r requirements.txt
 
-Тест кейсы:
+Данный проект находится в работе.
 
