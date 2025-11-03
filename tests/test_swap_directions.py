@@ -6,6 +6,7 @@
 
 from pages.basepage import BasePage
 from pages.mainpage import MainPage
+from tests.test_base_class import TestBaseClass
 import time
 import pytest
 
@@ -16,5 +17,4 @@ class TestSwap:
         BP = BasePage(driverChrome,"https://www.s7.ru/ru/")
         BP.go_to_page()
         BP.fill_input(MainPage.TO,"Сочи")
-        BP.click_element(MainPage.SWAPDIRECTIONS)
-        time.sleep(40)
+        BP.click_element(MainPage.SWAPDIRECTIONS) 
