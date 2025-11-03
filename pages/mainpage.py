@@ -4,8 +4,7 @@ from pages.basepage import BasePage
 class MainPage(BasePage):
     """Класс, описывающий главную страницу."""
     # Локаторы элементов
-    TITLE_CONTAINER = (By.CSS_SELECTOR, ".title")
-    
+    TITLE_CONTAINER = (By.XPATH, "/html/head/title")
     LOGOMENU = (By.XPATH,"//a[@title='S7 Airlines | Купить авиабилеты онлайн']")
     PURCHASEANDMANAGEMENT = (By.XPATH,"//button[@data-test='Purchase and Management']")
     SIDEBAR_MENU_BUTTON = (By.XPATH,"//button[@title='Открыть меню']") #При другом масштабе
@@ -19,11 +18,10 @@ class MainPage(BasePage):
     DATEFROM = (By.XPATH,"//time[@data-test='date_editSearchBlock']")
     #RETURNTICKETISNOTREQUIRED = (By.XPATH,"//*[@id="avia-controls"]/div[5]/div[3]/div/section/div[2]/button")
     DATETOFILL = (By.XPATH,"//input[@data-test='input_component__input date-range-input ']")
-    DATETO= (By.XPATH,"//time[@datetime='Fri Oct 31 2025 20:53:02 GMT+0300 (Москва, стандартное время)']")
+    DATETO= (By.XPATH,"")
     SEARCH = (By.XPATH,"//button[@data-test='avia-bot-submit']")
     ALERT = (By.XPATH,'//*[@id="avia-controls"]/div[5]/div[1]/div/span')
     SWAPDIRECTIONS = (By.XPATH,'//*[@id="avia-controls"]/button')
-
     LOGOUT_BUTTON = (By.ID, "logout_sidebar_link")
 
     def get_title_text(self):
