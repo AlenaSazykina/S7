@@ -6,11 +6,7 @@ from selenium.webdriver.common.by import By
 from pages.basepage import BasePage
 
 class Calendar(BasePage):
-    """Класс, описывающий календарь виджета бронирования.
-
-    Локаторы календаря помечены «TODO: сверить» — DOM календаря
-    генерируется динамически и требует подтверждения на живом сайте.
-    """
+    """Класс, описывающий календарь виджета бронирования."""
     # Открытие календаря — клик по полю дат виджета
     DATE_INPUT = (By.XPATH, "//input[@data-test='input_component__input date-range-input ']")
     # Заголовок месяца внутри календаря, например «Ноябрь 2026»

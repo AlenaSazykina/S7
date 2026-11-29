@@ -2,13 +2,7 @@ from selenium.webdriver.common.by import By
 from pages.basepage import BasePage
 
 class MainPage(BasePage):
-    """Класс, описывающий главную страницу.
-
-    Локаторы, помеченные комментарием «TODO: сверить», получены по
-    семантике интерфейса s7.ru и требуют подтверждения на живом сайте:
-    DOM у SPA S7 частично обфусцирован. Локаторы из исходного проекта
-    (data-test, placeholder) сохранены без изменений.
-    """
+    """Класс, описывающий главную страницу."""
     # Локаторы элементов
     TITLE_CONTAINER = (By.XPATH, "/html/head/title")
     LOGOMENU = (By.XPATH,"//a[@title='S7 Airlines | Купить авиабилеты онлайн']")
