@@ -2,11 +2,7 @@ from selenium.webdriver.common.by import By
 from pages.basepage import BasePage
 
 class LoginPage(BasePage):
-    """Класс, описывающий страницу входа.
-
-    Локаторы унаследованы из исходного проекта; перед прогоном FU-25..FU-28
-    сверить с актуальным DOM формы входа S7 Priority.
-    """
+    """Класс, описывающий страницу входа."""
     # Локаторы элементов
     USERNAME_INPUT = (By.ID, "username")
     PASSWORD_INPUT = (By.ID, "password")
